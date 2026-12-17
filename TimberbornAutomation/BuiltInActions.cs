@@ -71,6 +71,18 @@ namespace TimberbornAutomation
                 return () => Time.frameCount > frame + 1;
             });
 
+            // Cap this instance's frame rate (0 = uncapped), and keep it
+            // capped across scene loads. Instances at different frame rates
+            // expose code that depends on frame timing (a desync source in
+            // lockstep multiplayer).
+            Automation.RegisterAction("setFrameRate", ctx =>
+            {
+                int fps = ctx.Args.Value<int?>("fps") ?? 0;
+                Automation.FrameRateOverride = fps > 0 ? fps : -1;
+                Automation.Log($"Frame rate capped at {(fps > 0 ? fps.ToString() : "unlimited")}");
+                return null;
+            });
+
             // Wait until a condition holds; "ticks": N ticks since load.
             Automation.RegisterAction("waitTicks", ctx =>
             {

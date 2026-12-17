@@ -30,6 +30,9 @@ namespace TimberbornAutomation
         /// <summary>Ticks since the current game loaded.</summary>
         public static int Tick { get; internal set; }
 
+        /// <summary>Set by the setFrameRate action; enforced every frame (-1 = uncapped).</summary>
+        internal static int? FrameRateOverride { get; set; }
+
         /// <summary>True once the run has finished (results written).</summary>
         public static bool Finished => Results.Finished;
 
@@ -120,8 +123,13 @@ namespace TimberbornAutomation
         internal static void Update()
         {
             if (Results.Finished) return;
-            // The game re-applies the player's setting on every scene load.
+            // The game re-applies the player's settings on every scene load.
             Application.runInBackground = true;
+            if (FrameRateOverride.HasValue)
+            {
+                QualitySettings.vSyncCount = 0;
+                Application.targetFrameRate = FrameRateOverride.Value;
+            }
             if (Time.realtimeSinceStartup > Triggers.Scenario.timeoutSec)
             {
                 Results.Finish("timeout", $"Timed out after {Triggers.Scenario.timeoutSec}s (epoch {Epoch}, tick {Tick})");

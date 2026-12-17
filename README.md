@@ -138,6 +138,7 @@ Mods under test add their own, prefixed with the mod's name (for example
 | `advanceRandom` | `count` (1) | Draw from Unity's RNG. On one instance of a lockstep game this causes a desync, to test desync handling |
 | `screenshot` | `name` | Save `OUT/<name>-<role>.png` |
 | `waitTicks` | `ticks` | Hold back later actions for N ticks |
+| `setFrameRate` | `fps` (0 = uncapped) | Cap this instance's frame rate, kept across loads. Running instances at different frame rates exposes code that depends on frame timing |
 | `log` | `message` | Write to the game log |
 | `finish` | `status` (`completed`), `detail` | End the run now with this status |
 
