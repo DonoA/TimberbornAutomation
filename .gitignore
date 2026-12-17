@@ -1,0 +1,7 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+TimberbornAutomation/env.props
+automation-results/

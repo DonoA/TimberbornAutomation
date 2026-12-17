@@ -1,0 +1,14 @@
+{
+  "name": "smoke",
+  "description": "Single player: load a save, play 200 ticks at speed 3, take a screenshot at tick 100.",
+  "save": "DeezWoodz/DeezWoodz (6).timber",
+  "ticks": 200,
+  "timeoutSec": 300,
+  "expect": { "status": "completed" },
+  "triggers": [
+    { "at": "mainMenu", "action": "loadSave" },
+    { "at": "gameLoaded", "delaySec": 2, "action": "setSpeed", "args": { "speed": 3 } },
+    { "at": "tick", "tick": 100, "action": "screenshot", "args": { "name": "tick100" } },
+    { "at": "tick", "tick": 150, "action": "log", "args": { "message": "Halfway-ish" } }
+  ]
+}

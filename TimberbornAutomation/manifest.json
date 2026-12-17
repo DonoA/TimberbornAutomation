@@ -1,0 +1,8 @@
+{
+  "Name": "Timberborn Automation (testing only)",
+  "Version": "0.1.0",
+  "Id": "TimberbornAutomation",
+  "MinimumGameVersion": "1.1.0.0",
+  "Description": "Scripted, unattended runs for testing and debugging mods. Does nothing unless the game is started with -automation. Not for normal play.",
+  "RequiredMods": []
+}

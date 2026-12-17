@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Machine-specific paths (gitignored); falls back to the template. -->
+  <Import Project="env.props" Condition="Exists('env.props')" />
+  <Import Project="env.props.windows-template" Condition="!Exists('env.props')" />
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>TimberbornAutomation</AssemblyName>
+    <RootNamespace>TimberbornAutomation</RootNamespace>
+    <Description>Scripted, unattended Timberborn runs for mod testing and debugging</Description>
+    <Version>0.1.0</Version>
+    <TimberbornTargetVersion>1.1</TimberbornTargetVersion>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ModOutputPath>$(DocumentsPath)Timberborn\Mods\TimberbornAutomation\</ModOutputPath>
+    <VersionOutputPath>$(ModOutputPath)version-$(TimberbornTargetVersion)\</VersionOutputPath>
+    <TimberbornManagedPath>$(TimberbornDataPath)Managed\</TimberbornManagedPath>
+  </PropertyGroup>
+
+  <Target Name="CheckEnv" BeforeTargets="BeforeBuild">
+    <Error Text="TimberbornDataPath not found ($(TimberbornDataPath)); set it in env.props" Condition="!Exists('$(TimberbornDataPath)')" />
+    <Error Text="DocumentsPath not found ($(DocumentsPath)); set it in env.props" Condition="!Exists('$(DocumentsPath)')" />
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.3" ExcludeAssets="runtime">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="$(TimberbornManagedPath)Bindito.Core.dll" Private="false" />
+    <Reference Include="$(TimberbornManagedPath)Newtonsoft.Json.dll" Private="false" />
+    <Reference Include="$(TimberbornManagedPath)UnityEngine.dll" Private="false" />
+    <Reference Include="$(TimberbornManagedPath)UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="$(TimberbornManagedPath)UnityEngine.ScreenCaptureModule.dll" Private="false" />
+    <Reference Include="$(TimberbornManagedPath)Timberborn.*.dll" Publicize="true" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="manifest.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- Install into Documents\Timberborn\Mods\TimberbornAutomation\version-X -->
+  <Target Name="InstallMod" AfterTargets="Build">
+    <ItemGroup>
+      <ModFiles Include="$(OutDir)TimberbornAutomation.dll;$(OutDir)TimberbornAutomation.pdb;$(OutDir)manifest.json" />
+    </ItemGroup>
+    <RemoveDir Directories="$(VersionOutputPath)" />
+    <MakeDir Directories="$(VersionOutputPath)" />
+    <Copy SourceFiles="@(ModFiles)" DestinationFolder="$(VersionOutputPath)" />
+    <Message Importance="high" Text="Installed -> $(VersionOutputPath)" />
+  </Target>
+
+</Project>
